@@ -6,7 +6,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 import java.util.List;
-import java.util.Optional;
 
 @ApplicationScoped
 public class WidgetService {
@@ -14,15 +13,15 @@ public class WidgetService {
     @Inject
     WidgetRepository widgetRepository;
 
-    public List<Widget> saveWidgets(List<Widget> widgets) {
-        return widgetRepository.saveWidgets(widgets);
+    public List<Widget> findAll() {
+        return widgetRepository.findAll();
     }
 
-    public List<Widget> getWidgetsByDashboardUuid(String dashboardUuid) {
-        return widgetRepository.findWidgetsByDashboardUuid(dashboardUuid);
+    public Widget save(Widget widget) {
+        return widgetRepository.save(widget);
     }
 
-    public void deleteWidgetsByDashboardUuid(String dashboardUuid) {
-        widgetRepository.deleteWidgetsByDashboardUuid(dashboardUuid);
+    public void deleteByUuid(String uuid) {
+        widgetRepository.deleteByUuid(uuid);
     }
 }
