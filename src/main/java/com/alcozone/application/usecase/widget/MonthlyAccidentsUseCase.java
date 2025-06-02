@@ -1,5 +1,6 @@
 package com.alcozone.application.usecase.widget;
 
+import com.alcozone.application.dto.widget.WidgetFiltersDTO;
 import com.alcozone.application.service.WidgetService;
 import com.alcozone.domain.repository.WidgetRepository;
 import com.alcozone.infrastructure.dto.widget.MonthlyAccidentsDTO;
@@ -13,7 +14,7 @@ public class MonthlyAccidentsUseCase {
     @Inject
     WidgetService widgetService;
 
-    public List<MonthlyAccidentsDTO> getMonthlyAccident() {
-        return widgetService.getMonthlyAccident();
+    public List<MonthlyAccidentsDTO> getMonthlyAccident(WidgetFiltersDTO filters) {
+        return widgetService.getMonthlyAccident(filters);
     }
 }
