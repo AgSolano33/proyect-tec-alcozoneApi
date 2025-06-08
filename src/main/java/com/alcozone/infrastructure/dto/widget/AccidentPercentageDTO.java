@@ -13,5 +13,4 @@ import lombok.Setter;
 public class AccidentPercentageDTO {
     public Double percentage;
     public String subType;
-
 }
